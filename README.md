@@ -13,7 +13,7 @@ Write your agent rules, agents, skills, MCP servers and hooks once under `.curso
 
 ## Why
 
-We do not want to lean too hard on any one AI provider. In our own setup, one rule source is shared across Claude Code (Anthropic), Codex (OpenAI), Antigravity (Google Gemini) and Cursor. Enforcement varies by engine: Codex runs hooks only when they are trusted, the model rule differs per engine, Antigravity is proven in its command line only, and Cursor sends are gated by a person's message, not a hook. If a provider changes its price, quality, limits or terms, we can move the work to another. VS Code is Pacing's shared editor, so we standardise on it rather than on one vendor's editor; Cursor ships its own editor built on VS Code ([VS Code at Pacing](https://pacing.agency/tools/vs-code)). A person decides what ships; AI is a tool.
+We do not want to lean too hard on any one AI provider. In our own setup, one rule source is shared across Claude Code (Anthropic), Codex (OpenAI), Antigravity (Google Gemini) and Cursor. Enforcement varies by engine: Codex runs hooks only when they are trusted, which models each tool may use is checked differently per tool, our checks on Antigravity cover its command line only, and in Cursor outbound email and chat are sent by a person, not gated by a hook. If a provider changes its price, quality, limits or terms, we can move the work to another. VS Code is Pacing's shared editor, so we standardise on it rather than on one vendor's editor; Cursor ships its own editor built on VS Code ([VS Code at Pacing](https://pacing.agency/tools/vs-code)). A person decides what ships; AI is a tool.
 
 ## Who it's for
 
@@ -113,7 +113,7 @@ Cursor hook events are converted to Claude Code names: `sessionStart` to `Sessio
 
 ## Where it fits
 
-This repo is the open part of that idea: one rule source (`.cursor/`) turned into Claude Code files, with a drift check. It does not generate files for Codex or Antigravity. (When the script creates `CLAUDE.md` itself and the repo has an `AGENTS.md`, the new file starts with an `@AGENTS.md` import by default; a custom `claude_template` takes precedence. An existing `CLAUDE.md` keeps its own opening.)
+This repo is the open part of that idea: one rule source (`.cursor/`) turned into Claude Code files, with a drift check. It does not generate files for Codex or Antigravity. (When the script creates `CLAUDE.md` itself and the repo has an `AGENTS.md`, the new file starts with an `@AGENTS.md` import by default; a custom `claude_template` takes precedence. An existing regular `CLAUDE.md` keeps its own opening; a symlinked one is replaced with a generated file.)
 
 In our own setup the same idea, one rule source, extends to Codex and Antigravity, with enforcement that differs by engine. That part is not in this repo. More on how we built this one: [pacing.agency/built/cursor-claude-parity](https://pacing.agency/built/cursor-claude-parity).
 
