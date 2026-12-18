@@ -13,7 +13,7 @@ Write your agent rules, agents, skills, MCP servers and hooks once under `.curso
 
 ## Why
 
-We do not want to lean too hard on any one AI provider. Our rules, safeguards and agents are written once and run the same way in Claude Code (Anthropic), Codex (OpenAI), Antigravity (Google Gemini) and Cursor. If a provider changes its price, quality, limits or terms, we can move the work to another without losing the safeguards. VS Code is the editor all of them run in, so we standardise on it rather than on one vendor's editor ([VS Code at Pacing](https://pacing.agency/tools/vs-code)). A person decides what ships; AI is a tool.
+We do not want to lean too hard on any one AI provider. Our rules, safeguards and agents are written once and run the same way in Claude Code (Anthropic), Codex (OpenAI), Antigravity (Google Gemini, through its command line) and Cursor. If a provider changes its price, quality, limits or terms, we can move the work to another without losing the safeguards. VS Code is the editor all of them run in, so we standardise on it rather than on one vendor's editor ([VS Code at Pacing](https://pacing.agency/tools/vs-code)). A person decides what ships; AI is a tool.
 
 ## Who it's for
 
