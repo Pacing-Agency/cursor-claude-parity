@@ -11,6 +11,10 @@ Write your agent rules, agents, skills, MCP servers and hooks once under `.curso
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](cursor_claude_parity.py)
 
+## Why
+
+We do not want to lean too hard on any one AI provider. Our rules, safeguards and agents are written once and run the same way in Claude Code (Anthropic), Codex (OpenAI), Antigravity (Google Gemini) and Cursor. If a provider changes its price, quality, limits or terms, we can move the work to another without losing the safeguards. VS Code is the editor all of them run in, so we standardise on it rather than on one vendor's editor ([VS Code at Pacing](https://pacing.agency/tools/vs-code)). A person decides what ships; AI is a tool.
+
 ## Who it's for
 
 Teams and solo developers who use Cursor and Claude Code on the same repo and are tired of keeping two sets of instructions in step.
@@ -106,6 +110,12 @@ Cursor hook events are converted to Claude Code names: `sessionStart` to `Sessio
 - **Some things do not transfer:** Cursor marketplace plugins, canvases, and Cursor OAuth sessions (remote MCP servers need re-authorising in Claude Code with `/mcp`). Cursor model slugs in agent files are dropped, and only `sonnet`, `opus`, `haiku` and `inherit` are kept.
 - **Hooks are partial.** Only the five events above are converted.
 - **Conventions can change.** Claude Code's file formats are not ours. Run `--check` after upgrading either tool.
+
+## Where it fits
+
+This repo is the open part of that idea: one rule source (`.cursor/`) turned into Claude Code files, with a drift check. What this script does is exactly what the tables above say, and no more. It does not generate files for Codex or Antigravity. (If your repo already has an `AGENTS.md`, the generated `CLAUDE.md` starts with an `@AGENTS.md` import, which is all it does with that file.)
+
+In our own setup the same approach, one rule source with the same safeguards, extends to Codex and Antigravity. That part is not in this repo. More on how we built this one: [pacing.agency/built/cursor-claude-parity](https://pacing.agency/built/cursor-claude-parity).
 
 ## Tests
 
