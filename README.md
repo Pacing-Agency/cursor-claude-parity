@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Pacing: cursor-claude-parity. One rule set for Cursor and Claude Code." width="100%">
+  <img src="docs/banner.svg" alt="Pacing: pacing-parity. One rule set for Cursor and Claude Code." width="100%">
 </p>
 
-# cursor-claude-parity
+# pacing-parity
 
 Write your agent rules, agents, skills, MCP servers and hooks once under `.cursor/`, and generate the Claude Code side from them with one standard-library Python script.
 
-[![Tests](https://github.com/Pacing-Agency/cursor-claude-parity/actions/workflows/tests.yml/badge.svg)](https://github.com/Pacing-Agency/cursor-claude-parity/actions/workflows/tests.yml)
+[![Tests](https://github.com/Pacing-Agency/pacing-parity/actions/workflows/tests.yml/badge.svg)](https://github.com/Pacing-Agency/pacing-parity/actions/workflows/tests.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-orange.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](cursor_claude_parity.py)
@@ -28,8 +28,8 @@ Teams and solo developers who use Cursor and Claude Code on the same repo and ar
 ## Quick start
 
 ```bash
-git clone https://github.com/Pacing-Agency/cursor-claude-parity.git
-cp cursor-claude-parity/cursor_claude_parity.py /path/to/your-repo/
+git clone https://github.com/Pacing-Agency/pacing-parity.git
+cp pacing-parity/cursor_claude_parity.py /path/to/your-repo/
 cd /path/to/your-repo
 
 python cursor_claude_parity.py .            # generate the Claude Code files
@@ -39,8 +39,8 @@ python cursor_claude_parity.py . --check    # drift check, exit 1 on drift
 Try it on the bundled example first:
 
 ```bash
-cp -r cursor-claude-parity/examples/tiny-repo /tmp/demo
-python cursor-claude-parity/cursor_claude_parity.py /tmp/demo
+cp -r pacing-parity/examples/tiny-repo /tmp/demo
+python pacing-parity/cursor_claude_parity.py /tmp/demo
 ```
 
 Run `--check` in CI or a pre-commit hook to stop the two sides drifting.
@@ -115,7 +115,7 @@ Cursor hook events are converted to Claude Code names: `sessionStart` to `Sessio
 
 This repo is the open part of that idea: one rule source (`.cursor/`) turned into Claude Code files, with a drift check. It does not generate files for Codex or Antigravity. (When the script creates `CLAUDE.md` itself and the repo has an `AGENTS.md`, the new file starts with an `@AGENTS.md` import by default; a custom `claude_template` takes precedence. An existing regular `CLAUDE.md` keeps its own opening; a symlinked one is replaced with a generated file.)
 
-In our own setup the same idea, one rule source, extends to Codex and Antigravity, with enforcement that differs by engine. That part is not in this repo. More on how we built this one: [pacing.agency/built/cursor-claude-parity](https://pacing.agency/built/cursor-claude-parity).
+In our own setup the same idea, one rule source, extends to Codex and Antigravity, with enforcement that differs by engine. That part is not in this repo. More on how we built this one: [pacing.agency/built/ai-tool-parity](https://pacing.agency/built/ai-tool-parity).
 
 ## Tests
 
@@ -135,4 +135,4 @@ Issues and pull requests are welcome. Keep it standard library only, add a test 
 
 ---
 
-Built by [Pacing](https://pacing.agency), a London marketing and build agency. MIT. More on this project: [pacing.agency/built/cursor-claude-parity](https://pacing.agency/built/cursor-claude-parity).
+Built by [Pacing](https://pacing.agency), a London marketing and build agency. MIT. More on this project: [pacing.agency/built/ai-tool-parity](https://pacing.agency/built/ai-tool-parity).
