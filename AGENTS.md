@@ -1,6 +1,6 @@
-# cursor-claude-parity
+# pacing-parity
 
-> One standard-library Python script that generates the Claude Code config from a Cursor rule set.
+> One standard-library Python script (`cursor_claude_parity.py`) that generates the Claude Code config from a Cursor rule set. The repo was called cursor-claude-parity until 19 Dec 2026; the script and its config file keep their names so existing setups keep working.
 
 ## What this is
 
